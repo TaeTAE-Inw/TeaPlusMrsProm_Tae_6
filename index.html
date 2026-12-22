@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mrs. Prom • คลังใบชาแท้คัดพิเศษ</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Logo) & Anuphan (Smooth Thai UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            prom: {
+              bg: '#0c1410',
+              surface: '#131f19',
+              card: '#18261f',
+              border: '#273c31',
+              cream: '#f4efe6',
+              sage: '#8eb39a',
+              gold: '#c8a96e',
+              muted: '#94a69b',
+            }
+          },
+          fontFamily: {
+            brand: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Anuphan"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* CSS Houdini Property for Smooth Circular Conic Rainbow Rotation */
+    @property --rainbow-angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes spinRainbowAngle {
+      0% { --rainbow-angle: 0deg; }
+      100% { --rainbow-angle: 360deg; }
+    }
+
+    @keyframes spinElement {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Smooth Left-to-Right Rainbow Border Flow */
+    @keyframes rainbowBorderFlow {
+      0% {
+        background-position: 0 0, 0% 50%;
+      }
+      100% {
+        background-position: 0 0, 200% 50%;
+      }
+    }
+
+    /* True 45-degree Diagonal Shine Sweep (Top-Left to Bottom-Right) */
+    @keyframes diagonalShineSweep {
+      0% {
+        background-position: 100% 100%;
+      }
+      100% {
+        background-position: 0% 0%;
+      }
+    }
+
+    /* Floating Tea Leaf Emoji Animation on Logo Click */
+    @keyframes leafFloatBurst {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.6) rotate(0deg);
+      }
+      25% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot));
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scrollbar-gutter: stable;
+    }
+
+    body {
+      background-color: #0c1410;
+      color: #f4efe6;
+      font-family: 'Anuphan', sans-serif;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(142, 179, 154, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(200, 169, 110, 0.07) 0%, transparent 45%);
+    }
+
+    /* Custom Dark Luxury Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0c1410;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #273c31;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #c8a96e;
+    }
+
+    /* ==================== UNIFORM TEA PHOTO DIMENSIONS ==================== */
+    .tea-photo-box {
+      width: 100%;
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+      background-color: #101b15;
+    }
+    .tea-photo-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tea-card:hover .tea-photo-img {
+      transform: scale(1.06);
+    }
+
+    /* ==================== CARD 3D ELEVATION ==================== */
+    .tea-card {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.32s ease;
+    }
+    .tea-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(200, 169, 110, 0.5);
+      box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.65),
+                  0 0 22px -6px rgba(142, 179, 154, 0.18);
+    }
+
+    /* ==================== SMALL BUTTON GUI: RAINBOW BORDER ONLY + TRUE 45° DIAGONAL SHINE ==================== */
+    .btn-rainbow-gui {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      box-sizing: border-box;
+      border: 2px solid rgba(163, 196, 168, 0.25);
+      will-change: transform;
+      transform: translateZ(0);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.24s ease,
+                  border-color 0.24s ease,
+                  background-color 0.24s ease,
+                  color 0.2s ease;
+    }
+
+    /* True 45-Degree Diagonal Shine Layer (Top-Left -> Bottom-Right) */
+    .btn-rainbow-gui::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      border-radius: inherit;
+      background-image: linear-gradient(
+        135deg,
+        transparent 35%,
+        rgba(255, 255, 255, 0.28) 50%,
+        transparent 65%
+      );
+      background-size: 300% 300%;
+      background-position: 100% 100%;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-rainbow-gui:hover {
+      transform: translateY(-2px) translateZ(0);
+      border: 2px solid transparent !important;
+      color: #f4efe6 !important;
+      background-image:
+        linear-gradient(#131f19, #131f19),
+        linear-gradient(
+          90deg,
+          #FF0000,
+          #FF7F00,
+          #FFFF00,
+          #00FF00,
+          #0000FF,
+          #4B0082,
+          #9400D3,
+          #FF0000
+        ) !important;
+      background-origin: border-box !important;
+      background-clip: padding-box, border-box !important;
+      background-size: 100% 100%, 200% 100% !important;
+      animation: rainbowBorderFlow 2.2s linear infinite;
+      box-shadow: 0 10px 22px -6px rgba(0, 0, 0, 0.65),
+                  0 0 14px rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-rainbow-gui:hover::after {
+      opacity: 1;
+      animation: diagonalShineSweep 1.15s ease-in-out infinite;
+    }
+
+    .btn-rainbow-gui:active {
+      transform: translateY(0px) scale(0.97) translateZ(0);
+    }
+
+    /* ==================== FLOATING GITHUB PROFILE BUTTON ==================== */
+    .github-float-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 45;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 16px 6px 6px;
+      background-color: rgba(19, 31, 25, 0.92);
+      backdrop-filter: blur(10px);
+      color: #f4efe6;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 9999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .github-pfp {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #c8a96e;
+      background-color: #0c1410;
+    }
+
+    /* ==================== STORE LOGO: CIRCULAR LOOPING RAINBOW ON HOVER ==================== */
+    .brand-logo-btn {
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .brand-logo-btn:hover {
+      transform: translateY(-2px);
+    }
+    .brand-logo-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Circular Rainbow Ring Aura around the Logo Emblem */
+    .logo-emblem-wrap {
+      position: relative;
+      padding: 2.5px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(200, 169, 110, 0.6), rgba(142, 179, 154, 0.3));
+      transition: box-shadow 0.3s ease;
+    }
+    .logo-emblem-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 9999px;
+      background: conic-gradient(
+        from 0deg,
+        #FF0000,
+        #FF7F00,
+        #FFFF00,
+        #00FF00,
+        #0000FF,
+        #4B0082,
+        #9400D3,
+        #FF0000
+      );
+      opacity: 0;
+      z-index: 0;
+      transition: opacity 0.3s ease;
+    }
+    .brand-logo-btn:hover .logo-emblem-wrap::before {
+      opacity: 1;
+      animation: spinElement 1.8s linear infinite;
+    }
+    .brand-logo-btn:hover .logo-emblem-wrap {
+      box-shadow: 0 0 22px rgba(255, 255, 255, 0.22);
+    }
+
+    /* Circular Looping Rainbow Text on "Mrs. Prom" */
+    .logo-title-text {
+      color: #f4efe6;
+      transition: color 0.3s ease;
+    }
+    .brand-logo-btn:hover .logo-title-text {
+      background-image: conic-gradient(
+        from var(--rainbow-angle) at 50% 50%,
+        #FF0000,
+        #FF7F00,
+        #FFFF00,
+        #00FF00,
+        #0000FF,
+        #4B0082,
+        #9400D3,
+        #FF0000
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: spinRainbowAngle 2.2s linear infinite;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.18));
+    }
+
+    /* Floating Leaf Particle */
+    .leaf-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 100;
+      font-size: 1.5rem;
+      line-height: 1;
+      animation: leafFloatBurst 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-prom-gold selection:text-prom-bg">
+
+  <!-- Toast Notification Container (Positioned above Floating GitHub Button) -->
+  <div id="toastContainer" class="fixed bottom-20 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Floating GitHub Profile Button -->
+  <a
+    href="https://github.com/TaeTAE-Inw"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="github-float-btn btn-rainbow-gui"
+    title="ไปที่ GitHub ของ TaeTAE-Inw"
+  >
+    <img src="https://github.com/TaeTAE-Inw.png" alt="TaeTAE-Inw GitHub" class="github-pfp" />
+    <span>GitHub</span>
+  </a>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="sticky top-0 z-30 bg-prom-bg/90 backdrop-blur-xl border-b border-prom-border/80 shadow-lg shadow-black/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3.5 gap-3">
+
+        <!-- Brand Logo: Mrs. Prom (Hover = Circular Rainbow Loop, Click = Green Tea Leaf Emoji Burst) -->
+        <button
+  id="brandLogoBtn"
+  type="button"
+  onclick="burstTeaLeaves(event)"
+  class="brand-logo-btn flex items-center gap-3.5 text-left focus:outline-none"
+  title="คลิกเพื่อโปรยใบชาเขียว 🍃"
+>
+  <div class="logo-emblem-wrap shrink-0">
+    <div class="relative z-10 w-11 h-11 rounded-full overflow-hidden bg-prom-surface flex items-center justify-center border border-prom-border">
+      <img src="ashley.png" alt="Mrs. Prom Logo" class="w-full h-full object-cover rounded-full" />
+    </div>
+  </div>
+  <div>
+    <h1 class="logo-title-text font-brand text-2xl sm:text-3xl font-bold leading-none tracking-wide">
+      Mrs. Prom
+    </h1>
+    <p class="text-[11px] sm:text-xs text-prom-muted mt-0.5 tracking-wider">
+      คลังใบชาแห้งคัดพิเศษ • LOOSE-LEAF ARCHIVE
+    </p>
+  </div>
+</button>
+
+        <!-- Right Controls: Turso Status, Settings Toggle, Auth -->
+        <div class="flex items-center flex-wrap gap-2 sm:gap-2.5">
+          <!-- Turso Status Indicator -->
+          <div id="tursoStatusBadge" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-prom-surface border border-prom-border text-xs font-medium text-prom-muted">
+            <span id="tursoStatusDot" class="w-2.5 h-2.5 rounded-full bg-gray-500"></span>
+            <span id="tursoStatusText">โหมดออฟไลน์ (ทดลอง)</span>
+          </div>
+
+          <!-- Toggle Turso Settings Panel Button -->
+          <button
+            type="button"
+            onclick="toggleTursoPanel()"
+            class="btn-rainbow-gui flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-prom-card border-2 border-prom-border text-xs sm:text-sm font-medium text-prom-cream shadow-md"
+          >
+            <span>⚙️</span>
+            <span>ตั้งค่า Turso</span>
+          </button>
+
+          <!-- Auth Section -->
+          <div id="authSection" class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="openAuthModal('login')"
+              class="btn-rainbow-gui px-4 py-1.5 rounded-full bg-prom-gold text-prom-bg border-2 border-prom-gold/80 text-xs sm:text-sm font-semibold shadow-md"
+            >
+              เข้าสู่ระบบ / สมัครสมาชิก
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== COLLAPSIBLE TURSO SETTINGS PANEL (Hidden by default) ==================== -->
+    <div id="tursoPanel" class="hidden border-t border-prom-border bg-prom-surface/95 backdrop-blur-xl shadow-2xl">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-base font-semibold text-prom-cream flex items-center gap-2">
+              <span>🔌 การเชื่อมต่อฐานข้อมูล Turso (Cloud Database)</span>
+            </h2>
+            <p class="text-xs text-prom-muted mt-0.5">
+              URL และ Token จะถูกเก็บไว้ในเครื่องของคุณเท่านั้น (localStorage) และปิดบังเป็นจุดไข่ปลาเพื่อความปลอดภัย
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="toggleTursoPanel()"
+            class="btn-rainbow-gui text-prom-muted p-1.5 rounded-xl bg-prom-card border border-prom-border"
+            title="ซ่อนแผงตั้งค่า"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Database URL Input -->
+          <div>
+            <label for="tursoUrlInput" class="block text-xs font-medium text-prom-sage mb-1.5">Database URL (libsql:// หรือ https://)</label>
+            <div class="relative flex items-center">
+              <input
+                type="password"
+                id="tursoUrlInput"
+                placeholder="libsql://your-database.turso.io"
+                autocomplete="off"
+                class="w-full pl-3.5 pr-11 py-2.5 text-sm rounded-xl border border-prom-border bg-prom-bg text-prom-cream placeholder-prom-muted/50 focus:outline-none focus:ring-2 focus:ring-prom-gold/70"
+              />
+              <button
+                type="button"
+                onclick="togglePasswordVisibility('tursoUrlInput', this)"
+                class="btn-rainbow-gui absolute right-1.5 px-2 py-1 rounded-lg bg-prom-card border border-prom-border/70 text-xs"
+                title="แสดง/ซ่อน URL"
+              >
+                👁️
+              </button>
+            </div>
+          </div>
+
+          <!-- Auth Token Input -->
+          <div>
+            <label for="tursoTokenInput" class="block text-xs font-medium text-prom-sage mb-1.5">Auth Token</label>
+            <div class="relative flex items-center">
+              <input
+                type="password"
+                id="tursoTokenInput"
+                placeholder="eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9..."
+                autocomplete="off"
+                class="w-full pl-3.5 pr-11 py-2.5 text-sm rounded-xl border border-prom-border bg-prom-bg text-prom-cream placeholder-prom-muted/50 focus:outline-none focus:ring-2 focus:ring-prom-gold/70"
+              />
+              <button
+                type="button"
+                onclick="togglePasswordVisibility('tursoTokenInput', this)"
+                class="btn-rainbow-gui absolute right-1.5 px-2 py-1 rounded-lg bg-prom-card border border-prom-border/70 text-xs"
+                title="แสดง/ซ่อน Token"
+              >
+                👁️
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-4 pt-3.5 border-t border-prom-border/70">
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="saveAndConnectTurso()"
+              class="btn-rainbow-gui px-4 py-2 rounded-xl bg-prom-gold text-prom-bg border border-prom-gold text-xs sm:text-sm font-semibold shadow-md"
+            >
+              💾 บันทึกและเชื่อมต่อ
+            </button>
+            <button
+              type="button"
+              onclick="testTursoConnection()"
+              class="btn-rainbow-gui px-4 py-2 rounded-xl bg-prom-card border border-prom-border text-prom-cream text-xs sm:text-sm font-medium"
+            >
+              🧪 ทดสอบการเชื่อมต่อ
+            </button>
+            <button
+              type="button"
+              onclick="clearTursoConfig()"
+              class="btn-rainbow-gui px-3.5 py-2 rounded-xl bg-red-950/60 border border-red-800/60 text-red-300 text-xs sm:text-sm font-medium"
+            >
+              🗑️ ล้างค่า
+            </button>
+          </div>
+          <button
+            type="button"
+            onclick="toggleTursoPanel()"
+            class="btn-rainbow-gui px-3 py-1.5 rounded-lg bg-prom-card border border-prom-border text-xs text-prom-muted"
+          >
+            ซ่อนแผงตั้งค่า
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative overflow-hidden border-b border-prom-border/60 bg-gradient-to-b from-prom-surface/70 to-prom-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-center">
+      <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-prom-card border border-prom-gold/30 text-prom-gold text-xs font-medium tracking-widest mb-4">
+        <span>✦</span>
+        <span>คัดสรรเฉพาะใบชาแห้งแท้ • LOOSE-LEAF TEA ONLY</span>
+        <span>✦</span>
+      </span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-prom-cream leading-tight mb-4 tracking-tight">
+        สุนทรียะแห่งใบชาแห้งคัดพิเศษจาก <span class="font-brand text-prom-gold italic font-semibold">Mrs. Prom</span>
+      </h2>
+      <p class="max-w-2xl mx-auto text-sm sm:text-base text-prom-muted leading-relaxed font-light">
+        รวบรวมใบชาแห้งแท้หลากหลายสายพันธุ์จากยอดดอยและแหล่งปลูกระดับตำนาน เพื่อให้ผู้หลงใหลในกลิ่นและรสสัมผัสได้ศึกษาลักษณะใบชา แหล่งที่มา และวิธีชงอย่างประณีต
+        <span class="block mt-2 text-prom-gold/90 font-medium text-xs sm:text-sm">
+          ※ สำหรับรับชมข้อมูลใบชาเท่านั้น • ไม่แสดงราคาและยังไม่เปิดระบบสั่งซื้อ
+        </span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CONTENT (SEARCH, FILTER, CATALOG) ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+    <!-- Search & Action Bar -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+      <!-- Search Input -->
+      <div class="relative flex-1 max-w-md">
+        <svg class="w-5 h-5 text-prom-muted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          oninput="handleSearch(this.value)"
+          placeholder="ค้นหาชื่อใบชา แหล่งที่มา หรือโน้ตกลิ่น..."
+          class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-prom-surface border border-prom-border text-prom-cream placeholder-prom-muted/60 text-sm focus:outline-none focus:ring-2 focus:ring-prom-gold/60 shadow-inner"
+        />
+      </div>
+
+      <!-- Add New Tea Button (Visible only when logged in) -->
+      <div id="addTeaWrapper" class="hidden">
+        <button
+          type="button"
+          onclick="openAddTeaModal()"
+          class="btn-rainbow-gui w-full md:w-auto px-5 py-2.5 rounded-2xl bg-prom-gold text-prom-bg border border-prom-gold text-sm font-semibold shadow-md flex items-center justify-center gap-2"
+        >
+          <span>+</span>
+          <span>เพิ่มใบชาใหม่</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div id="categoryFilters" class="flex flex-wrap items-center gap-2.5 mb-8 min-h-[42px]">
+      <!-- Rendered dynamically via JS -->
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loadingState" class="hidden py-16 text-center">
+      <div class="inline-block w-9 h-9 border-4 border-prom-border border-t-prom-gold rounded-full animate-spin mb-3"></div>
+      <p class="text-sm text-prom-muted">กำลังโหลดคลังใบชา...</p>
+    </div>
+
+    <!-- Tea Catalog Grid -->
+    <div id="teaGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Tea cards rendered dynamically -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden py-16 text-center bg-prom-surface/70 rounded-3xl border border-prom-border">
+      <p class="text-prom-cream text-lg font-semibold mb-1">ไม่พบรายการใบชาที่ค้นหา</p>
+      <p class="text-sm text-prom-muted">ลองเปลี่ยนคำค้นหา หรือเลือกหมวดหมู่ "ทั้งหมด" ดูอีกครั้งครับ</p>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-prom-surface border-t border-prom-border/80 text-prom-muted py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="flex items-center gap-2.5">
+        <span class="font-brand font-bold text-prom-gold text-xl tracking-wide">Mrs. Prom</span>
+        <span class="text-prom-border">|</span>
+        <span>คลังใบชาแห้งคัดพิเศษเท่านั้น</span>
+      </div>
+      <p class="text-prom-muted/80 text-center sm:text-right">
+        สำหรับรับชมข้อมูลและศึกษาใบชาเท่านั้น • รองรับการเชื่อมต่อฐานข้อมูล Turso
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: TEA DETAILS ==================== -->
+  <div id="detailModal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-prom-surface rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-prom-border">
+      <div id="detailModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LOGIN / REGISTER ==================== -->
+  <div id="authModal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-prom-surface rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-prom-border relative">
+      <button
+        type="button"
+        onclick="closeModal('authModal')"
+        class="btn-rainbow-gui absolute top-4 right-4 w-8 h-8 rounded-full bg-prom-card border border-prom-border text-prom-muted flex items-center justify-center text-xs"
+      >
+        ✕
+      </button>
+
+      <!-- Tabs -->
+      <div class="flex border-b border-prom-border mb-5">
+        <button id="tabLogin" type="button" onclick="switchAuthTab('login')" class="flex-1 pb-2.5 text-sm font-semibold border-b-2 border-prom-gold text-prom-gold transition">
+          เข้าสู่ระบบ
+        </button>
+        <button id="tabRegister" type="button" onclick="switchAuthTab('register')" class="flex-1 pb-2.5 text-sm font-medium border-b-2 border-transparent text-prom-muted hover:text-prom-cream transition">
+          สมัครสมาชิก
+        </button>
+      </div>
+
+      <!-- Mode Notice -->
+      <div id="authModeNotice" class="mb-4 px-3.5 py-2.5 rounded-xl text-xs bg-prom-bg border border-prom-border text-prom-cream/90"></div>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-prom-sage mb-1.5">ชื่อผู้ใช้ (Username)</label>
+          <input type="text" id="authUsername" required minlength="3" placeholder="เช่น mrsprom_member" class="w-full px-3.5 py-2.5 rounded-xl border border-prom-border bg-prom-bg text-prom-cream placeholder-prom-muted/50 text-sm focus:outline-none focus:ring-2 focus:ring-prom-gold/70" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-prom-sage mb-1.5">รหัสผ่าน (Password)</label>
+          <input type="password" id="authPassword" required minlength="4" placeholder="อย่างน้อย 4 ตัวอักษร" class="w-full px-3.5 py-2.5 rounded-xl border border-prom-border bg-prom-bg text-prom-cream placeholder-prom-muted/50 text-sm focus:outline-none focus:ring-2 focus:ring-prom-gold/70" />
+        </div>
+        <button type="submit" id="authSubmitBtn" class="btn-rainbow-gui w-full py-2.5 rounded-xl bg-prom-gold text-prom-bg border border-prom-gold text-sm font-semibold shadow-md">
+          เข้าสู่ระบบ
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD NEW TEA ==================== -->
+  <div id="addTeaModal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-prom-surface rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 shadow-2xl border border-prom-border relative">
+      <button
+        type="button"
+        onclick="closeModal('addTeaModal')"
+        class="btn-rainbow-gui absolute top-4 right-4 w-8 h-8 rounded-full bg-prom-card border border-prom-border text-prom-muted flex items-center justify-center text-xs"
+      >
+        ✕
+      </button>
+      <h3 class="text-xl font-bold text-prom-cream mb-1">เพิ่มรายการใบชาใหม่</h3>
+      <p class="text-xs text-prom-muted mb-5">เพิ่มข้อมูลใบชาแห้งเข้าสู่คลัง Mrs. Prom (บันทึกเข้า Turso อัตโนมัติเมื่อเชื่อมต่ออยู่)</p>
+
+      <form id="addTeaForm" onsubmit="handleAddTeaSubmit(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-medium text-prom-sage mb-1">ชื่อใบชา *</label>
+          <input type="text" id="newTeaName" required placeholder="เช่น ชาอู่หลงเบอร์ 12 (จินเซวียน)" class="w-full px-3.5 py-2 rounded-xl border border-prom-border bg-prom-bg text-prom-cream placeholder-prom-muted/50 text-sm focus:outline-none focus:ring-2 focus:ring-prom-gold/70" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-prom-sage mb-1">หมวดหมู่ใบชา *</label>
+            <select id="newTeaCategory" required class="w-full px-3.5 py-2 rounded-xl border border-prom-border bg-prom-bg text-prom-cream text-sm focus:outline-none focus:ring-2 focus:ring-prom-gold/70">
+              <option value="ชาเขียว">ชาเขียว</option>
+              <option value="ชาอู่หลง">ชาอู่หลง</option>
+              <option value="ชาขาว">ชาขาว</option>
+              <option value="ชาดำ">ชาดำ</option>
+              <option value="ชาผู่เอ๋อร์">ชาผู่เอ๋อร์</option>
+              <option value="ชาดอกไม้">ชาดอกไม้</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-prom-sage mb-1">แหล่งที่มา *</label>
+            <input type="text" id="newTeaOrigin" required placeholder="เช่น ดอยแม่สลอง จ.เชียงราย" class="w-full px-3.5 py-2 rounded-xl border border-prom-border bg-prom-bg text-prom-cream placeholder-prom-muted/50 text-sm focus:outline-none focus:ring-2 focus:ring-prom-gold/70" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-prom-sage mb-1">ลิงก์รูปภาพใบชาแห้ง (ไม่บังคับ)</label>
+          <input type="url" id="newTeaImage" placeholder="https://... (เว้นว่างไว้เพื่อใช้ภาพใบชาแห้งเริ่มต้น)" class="w-full px-3.5 py-2 rounded-xl border border-prom-border bg-prom-bg text-prom-cream placeholder-prom-muted/50 text-sm focus:outline-none focus:ring-2 focus:ring-prom-gold/70" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-prom-sage mb-1">โน้ตกลิ่นและรสชาติ *</label>
+          <input type="text" id="newTeaAroma" required placeholder="เช่น หอมกลิ่นนมอ่อนๆ ดอกไม้ป่า ชุ่มคอ" class="w-full px-3.5 py-2 rounded-xl border border-prom-border bg-prom-bg text-prom-cream placeholder-prom-muted/50 text-sm focus:outline-none focus:ring-2 focus:ring-prom-gold/70" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-prom-sage mb-1">ลักษณะใบชาแห้งและรายละเอียด *</label>
+          <textarea id="newTeaDesc" required rows="3" placeholder="อธิบายลักษณะใบชาแห้ง สีสัน และจุดเด่น..." class="w-full px-3.5 py-2 rounded-xl border border-prom-border bg-prom-bg text-prom-cream placeholder-prom-muted/50 text-sm focus:outline-none focus:ring-2 focus:ring-prom-gold/70"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-prom-sage mb-1">อุณหภูมิน้ำแนะนำ</label>
+            <input type="text" id="newTeaTemp" value="85-90 °C" class="w-full px-3.5 py-2 rounded-xl border border-prom-border bg-prom-bg text-prom-cream text-sm focus:outline-none focus:ring-2 focus:ring-prom-gold/70" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-prom-sage mb-1">ระยะเวลาแช่ใบชา</label>
+            <input type="text" id="newTeaTime" value="45-60 วินาที (ใบชา 3 กรัม)" class="w-full px-3.5 py-2 rounded-xl border border-prom-border bg-prom-bg text-prom-cream text-sm focus:outline-none focus:ring-2 focus:ring-prom-gold/70" />
+          </div>
+        </div>
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" onclick="closeModal('addTeaModal')" class="btn-rainbow-gui px-4 py-2 rounded-xl bg-prom-card border border-prom-border text-prom-cream text-sm font-medium">
+            ยกเลิก
+          </button>
+          <button type="submit" class="btn-rainbow-gui px-5 py-2 rounded-xl bg-prom-gold text-prom-bg border border-prom-gold text-sm font-semibold shadow-md">
+            บันทึกใบชา
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. DEFAULT DATA (6 Real Loose-Leaf Teas with Dried Tea Leaf Photos)
+    // =========================================================================
+    const DEFAULT_FALLBACK_PHOTO = 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Tieguanyin_tea_leaves.jpg/800px-Tieguanyin_tea_leaves.jpg';
+
+    const DEFAULT_TEAS = [
+      {
+        id: 1,
+        name: 'ชาอู่หลงก้านอ่อน',
+        category: 'ชาอู่หลง',
+        origin: 'ดอยแม่สลอง จ.เชียงราย',
+        aroma: 'หอมกลิ่นดอกไม้ภูเขา หวานละมุน ชุ่มคอ',
+        description: 'ใบชาแห้งม้วนเป็นเม็ดกลมแน่นสีเขียวเข้มอมน้ำตาล คัดสรรยอดอ่อน 1 ยอด 2 ใบจากไร่ชาบนความสูงกว่า 1,200 เมตร ผ่านการคั่วไฟอ่อนอย่างพิถีพิถัน',
+        brew_temp: '90-95 °C',
+        brew_time: '45-60 วินาที (ใบชาแห้ง 3-5 กรัม / น้ำ 150 มล.)',
+        image_url: 'oolong.png'
+      },
+      {
+        id: 2,
+        name: 'ชาเขียวเซนฉะ',
+        category: 'ชาเขียว',
+        origin: 'จังหวัดชิซุโอกะ ประเทศญี่ปุ่น',
+        aroma: 'หอมสดชื่นกลิ่นหญ้าอ่อน สาหร่ายทะเล อูมามิ',
+        description: 'ใบชาแห้งเรียวเล็กคล้ายเข็มสีเขียวมรกตสด ผ่านกระบวนการนึ่งไอน้ำเพื่อคงความสดและสีเขียวธรรมชาติของใบชาไว้อย่างครบถ้วน',
+        brew_temp: '70-80 °C',
+        brew_time: '60 วินาที (ใบชาแห้ง 3 กรัม / น้ำ 150 มล.)',
+        image_url: 'sencha.png'
+      },
+      {
+        id: 3,
+        name: 'ชาขาวไป๋หมู่ตาน',
+        category: 'ชาขาว',
+        origin: 'มณฑลฝูเจี้ยน ประเทศจีน',
+        aroma: 'หอมดอกโบตั๋นอ่อนๆ น้ำผึ้งป่า นุ่มนวล',
+        description: 'ใบชาแห้งธรรมชาติที่มีขนสีเงินปกคลุมยอดตูม แซมด้วยใบอ่อนสีเขียวอมเทา ผ่านการผึ่งลมและตากแดดตามธรรมชาติโดยไม่ผ่านการนวดใบ',
+        brew_temp: '80-85 °C',
+        brew_time: '2-3 นาที (ใบชาแห้ง 3 กรัม / น้ำ 150 มล.)',
+        image_url: 'Paimutan.png'
+      },
+      {
+        id: 4,
+        name: 'ชาผู่เอ๋อร์สุก',
+        category: 'ชาผู่เอ๋อร์',
+        origin: 'มณฑลยูนนาน ประเทศจีน',
+        aroma: 'กลิ่นเปลือกไม้หอม ดินหลังฝน หวานลึก นุ่มลิ้น',
+        description: 'ใบชาแห้งสีน้ำตาลเข้มอมแดงจากต้นชาโบราณ ผ่านกระบวนการหมักบ่มอย่างช้าๆ จนได้สัมผัสที่นุ่มนวล ไม่มีรสฝาด และเก็บไว้ได้นานยิ่งขึ้น',
+        brew_temp: '95-100 °C',
+        brew_time: '20-30 วินาที (ลวกน้ำแรกทิ้ง 1 ครั้ง, ใบชา 5 กรัม)',
+        image_url: 'puerh.png'
+      },
+      {
+        id: 5,
+        name: 'ชาดำดาร์จีลิง',
+        category: 'ชาดำ',
+        origin: 'เมืองดาร์จีลิง ประเทศอินเดีย',
+        aroma: 'หอมกลิ่นองุ่นมัสแคท ดอกไม้ และผลไม้สุก',
+        description: 'ใบชาแห้งสีน้ำตาลทองผสมยอดสีเงินที่ได้รับการขนานนามว่าเป็นแชมเปญแห่งวงการชา เก็บเกี่ยวจากเทือกเขาหิมาลัย ให้กลิ่นหอมซับซ้อนเป็นเอกลักษณ์',
+        brew_temp: '85-90 °C',
+        brew_time: '2-3 นาที (ใบชาแห้ง 2.5-3 กรัม / น้ำ 150 มล.)',
+        image_url: 'darjeeling.png'
+      },
+      {
+        id: 6,
+        name: 'ชามะลิใบชาคัดพิเศษ',
+        category: 'ชาดอกไม้',
+        origin: 'ดอยวาวี จ.เชียงราย',
+        aroma: 'หอมเย็นกลิ่นดอกมะลิสด ผสานความสดชื่นของใบชาเขียว',
+        description: 'ใบชาเขียวแห้งเกรดคัดพิเศษที่นำไปอบร่ำกับดอกมะลิสดในยามค่ำคืนหลายรอบจนกลิ่นหอมซึมลึกเข้าสู่เนื้อใบชา โดยไม่แต่งกลิ่นสังเคราะห์',
+        brew_temp: '80-85 °C',
+        brew_time: '60-90 วินาที (ใบชาแห้ง 3 กรัม / น้ำ 150 มล.)',
+        image_url: 'jasmine.png'
+      }
+    ];
+
+    const CATEGORIES = ['ทั้งหมด', 'ชาเขียว', 'ชาอู่หลง', 'ชาขาว', 'ชาดำ', 'ชาผู่เอ๋อร์', 'ชาดอกไม้'];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      teas: [],
+      activeCategory: 'ทั้งหมด',
+      searchQuery: '',
+      currentUser: null,
+      isTursoConnected: false,
+      authMode: 'login'
+    };
+
+    // =========================================================================
+    // 3. LOGO CLICK EFFECT: GREEN TEA LEAF EMOJI BURST
+    // =========================================================================
+    function burstTeaLeaves(event) {
+      const btn = document.getElementById('brandLogoBtn');
+      const rect = btn.getBoundingClientRect();
+      const originX = event.clientX || (rect.left + rect.width / 2);
+      const originY = event.clientY || (rect.top + rect.height / 2);
+
+      const emojis = ['🍃', '🌿', '🍃', '🌿', '🍃', '🌱', '🍃'];
+      const count = 9;
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'leaf-particle';
+        el.textContent = emojis[i % emojis.length];
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const distance = 48 + Math.random() * 68;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance - 36; // Float upward bias
+        const rot = (Math.random() - 0.5) * 200;
+
+        el.style.left = `${originX - 12}px`;
+        el.style.top = `${originY - 12}px`;
+        el.style.setProperty('--tx', `${tx}px`);
+        el.style.setProperty('--ty', `${ty}px`);
+        el.style.setProperty('--rot', `${rot}deg`);
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1200);
+      }
+    }
+
+    // =========================================================================
+    // 4. GRACEFUL IMAGE FALLBACK (Loose-Leaf Dark Luxury SVG if URL fails)
+    // =========================================================================
+    function getFallbackTeaSVG(category) {
+      const palettes = {
+        'ชาเขียว': { bg: '#13261b', main: '#4f8a65', accent: '#8eb39a', stem: '#2b4d38' },
+        'ชาอู่หลง': { bg: '#1b2217', main: '#7a8a56', accent: '#c8a96e', stem: '#3f4a2b' },
+        'ชาขาว': { bg: '#1c211e', main: '#9eb0a2', accent: '#d6dfd8', stem: '#5c6b60' },
+        'ชาดำ': { bg: '#211612', main: '#9e5d44', accent: '#d49573', stem: '#4d2b1f' },
+        'ชาผู่เอ๋อร์': { bg: '#1d1512', main: '#7a5240', accent: '#b58870', stem: '#3d281e' },
+        'ชาดอกไม้': { bg: '#14231d', main: '#69997b', accent: '#e5d8b8', stem: '#345441' }
+      };
+      const p = palettes[category] || palettes['ชาอู่หลง'];
+
+      return `
+        <svg viewBox="0 0 360 220" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="360" height="220" fill="${p.bg}" />
+          <circle cx="180" cy="110" r="70" fill="${p.accent}" fill-opacity="0.12" />
+          <circle cx="180" cy="110" r="52" fill="none" stroke="${p.accent}" stroke-opacity="0.22" stroke-dasharray="3 4" />
+          <g transform="translate(180, 112)">
+            <path d="M-60,34 Q-10,12 56,-34" fill="none" stroke="${p.accent}" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M56,-34 C68,-48 78,-44 72,-30 C67,-20 60,-26 56,-34 Z" fill="${p.accent}" />
+            <path d="M12,-6 C-12,-44 -44,-50 -48,-28 C-51,-12 -18,4 12,-6 Z" fill="${p.main}" fill-opacity="0.92" />
+            <path d="M-6,6 C24,12 58,28 52,46 C46,60 10,38 -6,6 Z" fill="${p.main}" fill-opacity="0.8" />
+            <path d="M28,-16 C34,-44 54,-54 60,-40 C64,-28 44,-18 28,-16 Z" fill="${p.accent}" fill-opacity="0.9" />
+            <path d="M-82,14 C-72,4 -62,8 -68,18 C-73,24 -80,20 -82,14 Z" fill="${p.main}" fill-opacity="0.7" />
+            <path d="M78,16 C90,8 98,16 90,24 C84,28 78,22 78,16 Z" fill="${p.accent}" fill-opacity="0.8" />
+          </g>
+        </svg>
+      `;
+    }
+
+    function handleTeaImageError(imgEl, category) {
+      const parent = imgEl.parentElement;
+      if (!parent) return;
+      imgEl.remove();
+      const fallbackDiv = document.createElement('div');
+      fallbackDiv.className = 'w-full h-full';
+      fallbackDiv.innerHTML = getFallbackTeaSVG(category);
+      parent.insertBefore(fallbackDiv, parent.firstChild);
+    }
+
+    // =========================================================================
+    // 5. TOAST NOTIFICATION SYSTEM
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const colors = {
+        success: 'bg-prom-card text-prom-cream border-emerald-500/60',
+        error: 'bg-red-950 text-red-100 border-red-700',
+        info: 'bg-prom-surface text-prom-cream border-prom-gold/50'
+      };
+      const icon = type === 'success' ? '✅' : type === 'error' ? '❌' : '🍃';
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-2xl text-sm transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${icon}</span><span class="flex-1 leading-snug">${escapeHtml(message)}</span>`;
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // =========================================================================
+    // 6. SHA-256 PASSWORD HASHING
+    // =========================================================================
+    async function hashPassword(password) {
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const encoder = new TextEncoder();
+          const data = encoder.encode(password);
+          const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+          const hashArray = Array.from(new Uint8Array(hashBuffer));
+          return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (e) {
+        console.warn('Web Crypto fallback used:', e);
+      }
+      let hash = 0;
+      for (let i = 0; i < password.length; i++) {
+        hash = ((hash << 5) - hash) + password.charCodeAt(i);
+        hash |= 0;
+      }
+      return 'fallback_' + Math.abs(hash).toString(16);
+    }
+
+    // =========================================================================
+    // 7. TURSO HTTP API (/v2/pipeline) CLIENT
+    // =========================================================================
+    function getTursoConfig() {
+      return {
+        url: (localStorage.getItem('mrsprom_turso_url') || '').trim(),
+        token: (localStorage.getItem('mrsprom_turso_token') || '').trim()
+      };
+    }
+
+    async function queryTurso(sql, args = [], overrideConfig = null) {
+      const cfg = overrideConfig || getTursoConfig();
+      if (!cfg.url || !cfg.token) {
+        throw new Error('ยังไม่ได้ตั้งค่า Database URL หรือ Auth Token');
+      }
+
+      let baseUrl = cfg.url.replace(/^libsql:\/\//i, 'https://').replace(/\/+$/, '');
+      if (!/^https?:\/\//i.test(baseUrl)) {
+        baseUrl = 'https://' + baseUrl;
+      }
+      const endpoint = `${baseUrl}/v2/pipeline`;
+
+      const formattedArgs = args.map(val => {
+        if (val === null || val === undefined) return { type: 'null' };
+        if (typeof val === 'number' && Number.isInteger(val)) return { type: 'integer', value: String(val) };
+        return { type: 'text', value: String(val) };
+      });
+
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${cfg.token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          requests: [
+            { type: 'execute', stmt: { sql, args: formattedArgs } },
+            { type: 'close' }
+          ]
+        })
+      });
+
+      if (!response.ok) {
+        const errText = await response.text().catch(() => '');
+        throw new Error(`HTTP ${response.status}: ${errText || 'เชื่อมต่อ Turso ไม่สำเร็จ'}`);
+      }
+
+      const data = await response.json();
+      const firstResult = data.results && data.results[0];
+      if (!firstResult || firstResult.type === 'error') {
+        throw new Error(firstResult?.error?.message || 'เกิดข้อผิดพลาดในการรันคำสั่ง SQL');
+      }
+
+      const res = firstResult.response.result;
+      const cols = (res.cols || []).map(c => c.name);
+      const rows = (res.rows || []).map(row => {
+        const obj = {};
+        cols.forEach((colName, idx) => {
+          obj[colName] = row[idx]?.value ?? null;
+        });
+        return obj;
+      });
+
+      return rows;
+    }
+
+    async function initTursoDatabase(overrideConfig = null) {
+      await queryTurso(`
+        CREATE TABLE IF NOT EXISTS users (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          username TEXT UNIQUE NOT NULL,
+          password_hash TEXT NOT NULL,
+          created_at TEXT DEFAULT CURRENT_TIMESTAMP
+        )
+      `, [], overrideConfig);
+
+      await queryTurso(`
+        CREATE TABLE IF NOT EXISTS teas (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          name TEXT NOT NULL,
+          category TEXT NOT NULL,
+          origin TEXT NOT NULL,
+          aroma TEXT NOT NULL,
+          description TEXT NOT NULL,
+          brew_temp TEXT,
+          brew_time TEXT,
+          image_url TEXT,
+          created_at TEXT DEFAULT CURRENT_TIMESTAMP
+        )
+      `, [], overrideConfig);
+
+      // Ensure image_url column exists for older tables
+      try {
+        await queryTurso('ALTER TABLE teas ADD COLUMN image_url TEXT', [], overrideConfig);
+      } catch (e) {
+        // Column already exists, ignore safely
+      }
+
+      const countRows = await queryTurso('SELECT COUNT(*) AS total FROM teas', [], overrideConfig);
+      const total = Number(countRows[0]?.total || 0);
+
+      if (total === 0) {
+        for (const tea of DEFAULT_TEAS) {
+          await queryTurso(
+            `INSERT INTO teas (name, category, origin, aroma, description, brew_temp, brew_time, image_url)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+            [tea.name, tea.category, tea.origin, tea.aroma, tea.description, tea.brew_temp, tea.brew_time, tea.image_url],
+            overrideConfig
+          );
+        }
+      }
+    }
+
+    // =========================================================================
+    // 8. TURSO SETTINGS PANEL UI HANDLERS
+    // =========================================================================
+    function toggleTursoPanel() {
+      document.getElementById('tursoPanel').classList.toggle('hidden');
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+
+    function updateTursoStatusUI(connected) {
+      state.isTursoConnected = connected;
+      const dot = document.getElementById('tursoStatusDot');
+      const text = document.getElementById('tursoStatusText');
+      if (connected) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]';
+        text.textContent = 'เชื่อมต่อ Turso แล้ว';
+        text.className = 'text-emerald-300';
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-gray-500';
+        text.textContent = 'โหมดออฟไลน์ (ทดลอง)';
+        text.className = 'text-prom-muted';
+      }
+    }
+
+    async function testTursoConnection() {
+      const url = document.getElementById('tursoUrlInput').value.trim();
+      const token = document.getElementById('tursoTokenInput').value.trim();
+      if (!url || !token) {
+        showToast('กรุณากรอก Database URL และ Auth Token ก่อนทดสอบครับ', 'error');
+        return;
+      }
+      showToast('กำลังทดสอบการเชื่อมต่อ Turso...', 'info');
+      try {
+        await queryTurso('SELECT 1 AS ok', [], { url, token });
+        showToast('ทดสอบการเชื่อมต่อ Turso สำเร็จ!', 'success');
+      } catch (err) {
+        showToast('เชื่อมต่อไม่สำเร็จ: ' + err.message, 'error');
+      }
+    }
+
+    async function saveAndConnectTurso() {
+      const url = document.getElementById('tursoUrlInput').value.trim();
+      const token = document.getElementById('tursoTokenInput').value.trim();
+      if (!url || !token) {
+        showToast('กรุณากรอก Database URL และ Auth Token ให้ครบถ้วน', 'error');
+        return;
+      }
+
+      showToast('กำลังเชื่อมต่อและเตรียมตารางฐานข้อมูล...', 'info');
+      try {
+        await initTursoDatabase({ url, token });
+        localStorage.setItem('mrsprom_turso_url', url);
+        localStorage.setItem('mrsprom_turso_token', token);
+        updateTursoStatusUI(true);
+        await loadTeas();
+        toggleTursoPanel();
+        showToast('เชื่อมต่อ Turso และซิงก์ข้อมูลใบชาเรียบร้อยแล้ว!', 'success');
+      } catch (err) {
+        updateTursoStatusUI(false);
+        showToast('เชื่อมต่อ Turso ไม่สำเร็จ: ' + err.message, 'error');
+      }
+    }
+
+    async function clearTursoConfig() {
+      localStorage.removeItem('mrsprom_turso_url');
+      localStorage.removeItem('mrsprom_turso_token');
+      document.getElementById('tursoUrlInput').value = '';
+      document.getElementById('tursoTokenInput').value = '';
+      updateTursoStatusUI(false);
+      await loadTeas();
+      showToast('ล้างค่าการเชื่อมต่อแล้ว กลับสู่โหมดออฟไลน์', 'info');
+    }
+
+    // =========================================================================
+    // 9. DATA LOADING & RENDERING (TEAS CATALOG)
+    // =========================================================================
+    async function loadTeas() {
+      const loadingEl = document.getElementById('loadingState');
+      const gridEl = document.getElementById('teaGrid');
+      loadingEl.classList.remove('hidden');
+      gridEl.classList.add('hidden');
+
+      try {
+        if (state.isTursoConnected) {
+          const rows = await queryTurso('SELECT * FROM teas ORDER BY id DESC');
+          state.teas = rows;
+        } else {
+          const saved = localStorage.getItem('mrsprom_local_teas_v3');
+          if (saved) {
+            state.teas = JSON.parse(saved);
+          } else {
+            state.teas = [...DEFAULT_TEAS];
+            localStorage.setItem('mrsprom_local_teas_v3', JSON.stringify(state.teas));
+          }
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('ไม่สามารถดึงข้อมูลจาก Turso ได้ กำลังแสดงข้อมูลสำรอง', 'error');
+        state.teas = [...DEFAULT_TEAS];
+      } finally {
+        loadingEl.classList.add('hidden');
+        gridEl.classList.remove('hidden');
+        renderTeas();
+      }
+    }
+
+    function renderCategories() {
+      const container = document.getElementById('categoryFilters');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = state.activeCategory === cat;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat}')"
+            class="btn-rainbow-gui px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium border-2 ${
+              active
+                ? 'bg-prom-gold text-prom-bg border-prom-gold shadow-md'
+                : 'bg-prom-surface text-prom-cream border-prom-border'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      state.activeCategory = cat;
+      renderCategories();
+      renderTeas();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      renderTeas();
+    }
+
+    function renderTeas() {
+      const grid = document.getElementById('teaGrid');
+      const empty = document.getElementById('emptyState');
+
+      const filtered = state.teas.filter(tea => {
+        const matchCat = state.activeCategory === 'ทั้งหมด' || tea.category === state.activeCategory;
+        const q = state.searchQuery;
+        const matchSearch = !q ||
+          (tea.name && tea.name.toLowerCase().includes(q)) ||
+          (tea.origin && tea.origin.toLowerCase().includes(q)) ||
+          (tea.aroma && tea.aroma.toLowerCase().includes(q));
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map((tea, idx) => {
+        const imgSrc = tea.image_url || DEFAULT_FALLBACK_PHOTO;
+        return `
+          <article class="tea-card bg-prom-card rounded-3xl overflow-hidden border border-prom-border shadow-xl shadow-black/30 flex flex-col">
+            <!-- Uniform Real Dried Loose-Leaf Tea Photo -->
+            <div class="tea-photo-box border-b border-prom-border/70">
+              <img
+                src="${escapeHtml(imgSrc)}"
+                alt="${escapeHtml(tea.name)}"
+                class="tea-photo-img"
+                loading="lazy"
+                onerror="handleTeaImageError(this, '${escapeHtml(tea.category)}')"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-prom-bg/80 via-transparent to-black/20 pointer-events-none"></div>
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-prom-bg/85 backdrop-blur-md border border-prom-gold/40 text-prom-gold text-xs font-medium shadow">
+                ${escapeHtml(tea.category)}
+              </span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-prom-surface/90 backdrop-blur-md border border-prom-border text-prom-cream text-[11px] font-medium">
+                ${idx % 2 === 0 ? 'สำหรับรับชมข้อมูลเท่านั้น' : 'เร็วๆ นี้'}
+              </span>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="text-lg font-bold text-prom-cream mb-1 tracking-wide">
+                ${escapeHtml(tea.name)}
+              </h3>
+              <p class="text-xs text-prom-gold font-medium mb-3 flex items-center gap-1.5">
+                <span>📍</span>
+                <span>${escapeHtml(tea.origin)}</span>
+              </p>
+              <p class="text-sm text-prom-muted line-clamp-2 mb-5 flex-1 leading-relaxed font-light">
+                ${escapeHtml(tea.aroma)}
+              </p>
+
+              <!-- Action (No Price, No Buy Button) -->
+              <div class="pt-3.5 border-t border-prom-border/70 flex items-center justify-between">
+                <span class="text-xs text-prom-sage">ใบชาแห้งคัดพิเศษ</span>
+                <button
+                  type="button"
+                  onclick="openDetailModal(${tea.id})"
+                  class="btn-rainbow-gui px-4 py-1.5 rounded-full bg-prom-surface border-2 border-prom-gold/50 text-prom-cream text-xs font-medium"
+                >
+                  ดูรายละเอียด →
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 10. DETAIL MODAL
+    // =========================================================================
+    function openDetailModal(teaId) {
+      const tea = state.teas.find(t => String(t.id) === String(teaId));
+      if (!tea) return;
+
+      const imgSrc = tea.image_url || DEFAULT_FALLBACK_PHOTO;
+      const content = document.getElementById('detailModalContent');
+      content.innerHTML = `
+        <div class="tea-photo-box border-b border-prom-border">
+          <img
+            src="${escapeHtml(imgSrc)}"
+            alt="${escapeHtml(tea.name)}"
+            class="tea-photo-img"
+            onerror="handleTeaImageError(this, '${escapeHtml(tea.category)}')"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-prom-surface via-transparent to-black/30 pointer-events-none"></div>
+          <button
+            type="button"
+            onclick="closeModal('detailModal')"
+            class="btn-rainbow-gui absolute top-4 right-4 w-8 h-8 rounded-full bg-prom-bg/85 border border-prom-border text-prom-cream flex items-center justify-center text-xs shadow-lg"
+          >
+            ✕
+          </button>
+          <span class="absolute bottom-4 left-6 px-3.5 py-1 rounded-full bg-prom-bg/90 border border-prom-gold/50 text-prom-gold text-xs font-semibold shadow">
+            ${escapeHtml(tea.category)}
+          </span>
+        </div>
+
+        <div class="p-6 sm:p-7 space-y-5">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <h3 class="text-2xl font-bold text-prom-cream">${escapeHtml(tea.name)}</h3>
+              <span class="px-3 py-1 rounded-full bg-prom-card border border-prom-gold/30 text-prom-gold text-xs font-medium">
+                สำหรับรับชมข้อมูลเท่านั้น
+              </span>
+            </div>
+            <p class="text-sm text-prom-sage font-medium">📍 แหล่งที่มา: ${escapeHtml(tea.origin)}</p>
+          </div>
+
+          <div class="bg-prom-bg/80 p-4 rounded-2xl border border-prom-border space-y-3">
+            <div>
+              <h4 class="text-xs font-semibold text-prom-gold uppercase tracking-wider mb-1">โน้ตกลิ่นและรสชาติ</h4>
+              <p class="text-sm text-prom-cream">${escapeHtml(tea.aroma)}</p>
+            </div>
+            <div class="pt-2.5 border-t border-prom-border/70">
+              <h4 class="text-xs font-semibold text-prom-gold uppercase tracking-wider mb-1">ลักษณะใบชาแห้ง</h4>
+              <p class="text-sm text-prom-muted leading-relaxed font-light">${escapeHtml(tea.description)}</p>
+            </div>
+          </div>
+
+          <!-- Brewing Guide -->
+          <div class="bg-prom-card p-4 rounded-2xl border border-prom-border">
+            <h4 class="text-sm font-bold text-prom-cream mb-3">🌿 คำแนะนำการชงใบชา</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+              <div class="bg-prom-bg/80 p-3 rounded-xl border border-prom-border/60">
+                <span class="block text-xs text-prom-muted mb-0.5">อุณหภูมิน้ำแนะนำ</span>
+                <span class="font-semibold text-prom-gold">${escapeHtml(tea.brew_temp || '85-90 °C')}</span>
+              </div>
+              <div class="bg-prom-bg/80 p-3 rounded-xl border border-prom-border/60">
+                <span class="block text-xs text-prom-muted mb-0.5">ปริมาณใบชา & เวลาแช่</span>
+                <span class="font-semibold text-prom-cream">${escapeHtml(tea.brew_time || '60 วินาที')}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button
+              type="button"
+              onclick="closeModal('detailModal')"
+              class="btn-rainbow-gui px-5 py-2 rounded-xl bg-prom-gold text-prom-bg border border-prom-gold text-sm font-semibold"
+            >
+              ปิดหน้าต่าง
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 11. AUTHENTICATION (LOGIN / REGISTER)
+    // =========================================================================
+    function renderAuthUI() {
+      const authSection = document.getElementById('authSection');
+      const addTeaWrapper = document.getElementById('addTeaWrapper');
+
+      if (state.currentUser) {
+        authSection.innerHTML = `
+          <div class="flex items-center gap-2 pl-3.5 pr-1.5 py-1 rounded-full bg-prom-card border border-prom-border">
+            <span class="text-xs sm:text-sm font-medium text-prom-cream">👤 ${escapeHtml(state.currentUser)}</span>
+            <button
+              type="button"
+              onclick="logout()"
+              class="btn-rainbow-gui px-3 py-1 rounded-full bg-prom-surface border border-red-800/60 text-red-300 text-xs font-medium"
+            >
+              ออกจากระบบ
+            </button>
+          </div>
+        `;
+        addTeaWrapper.classList.remove('hidden');
+      } else {
+        authSection.innerHTML = `
+          <button
+            type="button"
+            onclick="openAuthModal('login')"
+            class="btn-rainbow-gui px-4 py-1.5 rounded-full bg-prom-gold text-prom-bg border border-prom-gold text-xs sm:text-sm font-semibold shadow-md"
+          >
+            เข้าสู่ระบบ / สมัครสมาชิก
+          </button>
+        `;
+        addTeaWrapper.classList.add('hidden');
+      }
+    }
+
+    function openAuthModal(mode = 'login') {
+      switchAuthTab(mode);
+      document.getElementById('authForm').reset();
+      const notice = document.getElementById('authModeNotice');
+      notice.innerHTML = state.isTursoConnected
+        ? '🟢 <strong class="text-emerald-300">เชื่อมต่อ Turso อยู่:</strong> บัญชีจะถูกบันทึกและตรวจสอบจากฐานข้อมูล Turso จริง'
+        : '⚪ <strong class="text-prom-gold">โหมดทดลอง (ออฟไลน์):</strong> บัญชีจะถูกเก็บชั่วคราวในเบราว์เซอร์เครื่องนี้ (localStorage)';
+      document.getElementById('authModal').classList.remove('hidden');
+    }
+
+    function switchAuthTab(mode) {
+      state.authMode = mode;
+      const tabLogin = document.getElementById('tabLogin');
+      const tabRegister = document.getElementById('tabRegister');
+      const submitBtn = document.getElementById('authSubmitBtn');
+
+      if (mode === 'login') {
+        tabLogin.className = 'flex-1 pb-2.5 text-sm font-semibold border-b-2 border-prom-gold text-prom-gold transition';
+        tabRegister.className = 'flex-1 pb-2.5 text-sm font-medium border-b-2 border-transparent text-prom-muted hover:text-prom-cream transition';
+        submitBtn.textContent = 'เข้าสู่ระบบ';
+      } else {
+        tabRegister.className = 'flex-1 pb-2.5 text-sm font-semibold border-b-2 border-prom-gold text-prom-gold transition';
+        tabLogin.className = 'flex-1 pb-2.5 text-sm font-medium border-b-2 border-transparent text-prom-muted hover:text-prom-cream transition';
+        submitBtn.textContent = 'สมัครสมาชิก';
+      }
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const username = document.getElementById('authUsername').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const btn = document.getElementById('authSubmitBtn');
+      btn.disabled = true;
+
+      try {
+        const pwdHash = await hashPassword(password);
+
+        if (state.isTursoConnected) {
+          if (state.authMode === 'register') {
+            const existing = await queryTurso('SELECT id FROM users WHERE username = ?', [username]);
+            if (existing.length > 0) {
+              showToast('ชื่อผู้ใช้นี้ถูกใช้งานแล้ว กรุณาใช้ชื่ออื่นครับ', 'error');
+              return;
+            }
+            await queryTurso('INSERT INTO users (username, password_hash) VALUES (?, ?)', [username, pwdHash]);
+            setLoggedInUser(username);
+            closeModal('authModal');
+            showToast(`สมัครสมาชิกและเข้าสู่ระบบในชื่อ "${username}" สำเร็จ (Turso)`, 'success');
+          } else {
+            const rows = await queryTurso('SELECT * FROM users WHERE username = ? AND password_hash = ?', [username, pwdHash]);
+            if (rows.length === 0) {
+              showToast('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง', 'error');
+              return;
+            }
+            setLoggedInUser(username);
+            closeModal('authModal');
+            showToast(`ยินดีต้อนรับคุณ ${username} เข้าสู่ Mrs. Prom`, 'success');
+          }
+        } else {
+          const localUsers = JSON.parse(localStorage.getItem('mrsprom_local_users') || '[]');
+          if (state.authMode === 'register') {
+            if (localUsers.some(u => u.username === username)) {
+              showToast('ชื่อผู้ใช้นี้ถูกใช้งานแล้วในโหมดทดลอง', 'error');
+              return;
+            }
+            localUsers.push({ username, password_hash: pwdHash });
+            localStorage.setItem('mrsprom_local_users', JSON.stringify(localUsers));
+            setLoggedInUser(username);
+            closeModal('authModal');
+            showToast(`สมัครสมาชิก "${username}" สำเร็จ (โหมดทดลอง)`, 'success');
+          } else {
+            const found = localUsers.find(u => u.username === username && u.password_hash === pwdHash);
+            if (!found) {
+              showToast('ไม่พบบัญชีหรือรหัสผ่านไม่ถูกต้อง (ลองสมัครสมาชิกก่อนนะครับ)', 'error');
+              return;
+            }
+            setLoggedInUser(username);
+            closeModal('authModal');
+            showToast(`ยินดีต้อนรับคุณ ${username} (โหมดทดลอง)`, 'success');
+          }
+        }
+      } catch (err) {
+        showToast('เกิดข้อผิดพลาด: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function setLoggedInUser(username) {
+      state.currentUser = username;
+      localStorage.setItem('mrsprom_current_user', username);
+      renderAuthUI();
+    }
+
+    function logout() {
+      state.currentUser = null;
+      localStorage.removeItem('mrsprom_current_user');
+      renderAuthUI();
+      showToast('ออกจากระบบเรียบร้อยแล้ว', 'info');
+    }
+
+    // =========================================================================
+    // 12. ADD NEW TEA MODAL
+    // =========================================================================
+    function openAddTeaModal() {
+      if (!state.currentUser) {
+        showToast('กรุณาเข้าสู่ระบบก่อนเพิ่มรายการใบชาครับ', 'error');
+        return;
+      }
+      document.getElementById('addTeaForm').reset();
+      document.getElementById('addTeaModal').classList.remove('hidden');
+    }
+
+    async function handleAddTeaSubmit(e) {
+      e.preventDefault();
+      const customImg = document.getElementById('newTeaImage').value.trim();
+      const newTea = {
+        name: document.getElementById('newTeaName').value.trim(),
+        category: document.getElementById('newTeaCategory').value,
+        origin: document.getElementById('newTeaOrigin').value.trim(),
+        aroma: document.getElementById('newTeaAroma').value.trim(),
+        description: document.getElementById('newTeaDesc').value.trim(),
+        brew_temp: document.getElementById('newTeaTemp').value.trim() || '85-90 °C',
+        brew_time: document.getElementById('newTeaTime').value.trim() || '60 วินาที',
+        image_url: customImg || DEFAULT_FALLBACK_PHOTO
+      };
+
+      try {
+        if (state.isTursoConnected) {
+          await queryTurso(
+            `INSERT INTO teas (name, category, origin, aroma, description, brew_temp, brew_time, image_url)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+            [newTea.name, newTea.category, newTea.origin, newTea.aroma, newTea.description, newTea.brew_temp, newTea.brew_time, newTea.image_url]
+          );
+          await loadTeas();
+          showToast(`เพิ่มใบชา "${newTea.name}" ลงฐานข้อมูล Turso สำเร็จ!`, 'success');
+        } else {
+          newTea.id = Date.now();
+          state.teas.unshift(newTea);
+          localStorage.setItem('mrsprom_local_teas_v3', JSON.stringify(state.teas));
+          renderTeas();
+          showToast(`เพิ่มใบชา "${newTea.name}" สำเร็จ (โหมดทดลอง)`, 'success');
+        }
+        closeModal('addTeaModal');
+      } catch (err) {
+        showToast('ไม่สามารถเพิ่มข้อมูลใบชาได้: ' + err.message, 'error');
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    ['detailModal', 'authModal', 'addTeaModal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    // =========================================================================
+    // 13. INITIALIZATION ON PAGE LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      renderCategories();
+
+      const savedUser = localStorage.getItem('mrsprom_current_user');
+      if (savedUser) {
+        state.currentUser = savedUser;
+      }
+      renderAuthUI();
+
+      const cfg = getTursoConfig();
+      if (cfg.url && cfg.token) {
+        document.getElementById('tursoUrlInput').value = cfg.url;
+        document.getElementById('tursoTokenInput').value = cfg.token;
+        try {
+          await initTursoDatabase(cfg);
+          updateTursoStatusUI(true);
+        } catch (err) {
+          console.warn('Auto-connect Turso failed:', err);
+          updateTursoStatusUI(false);
+        }
+      } else {
+        updateTursoStatusUI(false);
+      }
+
+      await loadTeas();
+    });
+  </script>
+</body>
+</html>
